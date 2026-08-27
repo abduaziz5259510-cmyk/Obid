@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obid — Naqshinkor hikoya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --indigo-deep: #1B2A4A;
+            --indigo-night: #0E1830;
+            --terracotta: #C1553B;
+            --sand: #E9DFC9;
+            --sand-pale: #F6F1E4;
+            --gold: #C79A4B;
+            --ink: #1A1712;
+
+            --display: 'Fraunces', serif;
+            --body: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--sand-pale);
+            color: var(--ink);
+            font-family: var(--body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--terracotta);
+            color: var(--sand-pale);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ---------- Ornamental repeating border (suzani-inspired zigzag) ---------- */
+        .ornament-strip {
+            height: 14px;
+            width: 100%;
+            background-image: linear-gradient(135deg, var(--terracotta) 25%, transparent 25%),
+                linear-gradient(225deg, var(--terracotta) 25%, transparent 25%),
+                linear-gradient(45deg, var(--gold) 25%, transparent 25%),
+                linear-gradient(315deg, var(--gold) 25%, transparent 25%);
+            background-position: 14px 0, 14px 0, 0 0, 0 0;
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            background-color: var(--sand);
+        }
+
+        /* ---------- Header / Nav ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--sand-pale);
+            border-bottom: 1px solid rgba(26, 23, 18, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 32px;
+        }
+
+        .logo {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: conic-gradient(var(--terracotta) 0deg 90deg, var(--gold) 90deg 180deg, var(--indigo-deep) 180deg 270deg, var(--terracotta) 270deg 360deg);
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 90px 32px 70px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--terracotta);
+            font-weight: 600;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 2px;
+            background: var(--terracotta);
+            display: inline-block;
+        }
+
+        h1.hero-title {
+            font-family: var(--display);
+            font-size: clamp(3rem, 6.4vw, 5.4rem);
+            font-weight: 700;
+            line-height: 0.98;
+            letter-spacing: -0.01em;
+            color: var(--indigo-night);
+        }
+
+        h1.hero-title em {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--terracotta);
+            display: block;
+        }
+
+        .hero-sub {
+            margin-top: 26px;
+            max-width: 480px;
+            font-size: 1.12rem;
+            color: rgba(26, 23, 18, 0.75);
+        }
+
+        .hero-cta {
+            margin-top: 36px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: var(--indigo-night);
+            color: var(--sand-pale);
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: var(--terracotta);
+        }
+
+        .btn-ghost {
+            color: var(--indigo-night);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--indigo-night);
+            padding-bottom: 3px;
+        }
+
+        .hero-art {
+            position: relative;
+            aspect-ratio: 1/1.05;
+            border-radius: 28px;
+            background: linear-gradient(160deg, var(--indigo-deep), var(--indigo-night));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-art svg {
+            width: 78%;
+            height: 78%;
+        }
+
+        .hero-art::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 20%, rgba(199, 154, 75, 0.25), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(193, 85, 59, 0.3), transparent 45%);
+        }
+
+        /* ---------- Section shared ---------- */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 32px;
+        }
+
+        .section-head {
+            margin-bottom: 56px;
+            max-width: 620px;
+        }
+
+        .section-num {
+            font-family: var(--body);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            color: var(--terracotta);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            font-family: var(--display);
+            font-size: clamp(2.1rem, 3.6vw, 3rem);
+            font-weight: 700;
+            color: var(--indigo-night);
+            line-height: 1.08;
+        }
+
+        .section-desc {
+            margin-top: 18px;
+            color: rgba(26, 23, 18, 0.7);
+            font-size: 1.05rem;
+            max-width: 540px;
+        }
+
+        /* ---------- About / bio ---------- */
+        .about {
+            background: var(--sand);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .about-portrait {
+            aspect-ratio: 4/5;
+            border-radius: 20px;
+            background: linear-gradient(150deg, var(--gold), var(--terracotta));
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 26px;
+            overflow: hidden;
+        }
+
+        .about-portrait span {
+            font-family: var(--display);
+            color: var(--sand-pale);
+            font-weight: 600;
+            font-size: 1.15rem;
+        }
+
+        .about-facts {
+            display: grid;
+            gap: 26px;
+            margin-top: 30px;
+        }
+
+        .fact {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(26, 23, 18, 0.12);
+        }
+
+        .fact-label {
+            font-weight: 600;
+            color: var(--terracotta);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .fact-value {
+            font-size: 1.02rem;
+        }
+
+        /* ---------- Timeline (real sequence -> numbered markers justified) ---------- */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-track {
+            position: relative;
+            border-left: 2px solid rgba(26, 23, 18, 0.15);
+            margin-left: 18px;
+            padding-left: 46px;
+            display: grid;
+            gap: 52px;
+        }
+
+        .t-item {
+            position: relative;
+        }
+
+        .t-item::before {
+            content: attr(data-year);
+            position: absolute;
+            left: -46px;
+            top: 0;
+            transform: translateX(-100%);
+            width: 90px;
+            text-align: right;
+            font-family: var(--display);
+            font-weight: 600;
+            color: var(--indigo-night);
+            font-size: 1.05rem;
+        }
+
+        .t-item::after {
+            content: '';
+            position: absolute;
+            left: -53px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            border: 3px solid var(--sand-pale);
+            box-shadow: 0 0 0 2px var(--terracotta);
+        }
+
+        .t-title {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--indigo-night);
+            margin-bottom: 8px;
+        }
+
+        .t-desc {
+            color: rgba(26, 23, 18, 0.72);
+            max-width: 560px;
+        }
+
+        /* ---------- Craft / skills - woven grid ---------- */
+        .craft {
+            background: var(--indigo-night);
+            color: var(--sand-pale);
+        }
+
+        .craft .section-num {
+            color: var(--gold);
+        }
+
+        .craft h2 {
+            color: var(--sand-pale);
+        }
+
+        .craft .section-desc {
+            color: rgba(233, 223, 201, 0.65);
+        }
+
+        .craft-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(233, 223, 201, 0.15);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .craft-cell {
+            background: var(--indigo-night);
+            padding: 38px 30px;
+            transition: background 0.25s ease;
+        }
+
+        .craft-cell:hover {
+            background: var(--indigo-deep);
+        }
+
+        .craft-cell .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--terracotta), var(--gold));
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--indigo-night);
+        }
+
+        .craft-cell h3 {
+            font-family: var(--display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .craft-cell p {
+            font-size: 0.95rem;
+            color: rgba(233, 223, 201, 0.65);
+        }
+
+        /* ---------- Gallery / works ---------- */
+        .works-grid {
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+        }
+
+        .work {
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            background: var(--sand);
+            display: flex;
+            align-items: flex-end;
+            padding: 22px;
+            min-height: 220px;
+        }
+
+        .work:nth-child(1) {
+            grid-column: span 4;
+            background: linear-gradient(135deg, var(--terracotta), #8a3524);
+            min-height: 320px;
+        }
+
+        .work:nth-child(2) {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--gold), #8a642a);
+        }
+
+        .work:nth-child(3) {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--indigo-deep), var(--indigo-night));
+        }
+
+        .work:nth-child(4) {
+            grid-column: span 4;
+            background: linear-gradient(135deg, #4a3a2a, #2a2018);
+            min-height: 320px;
+        }
+
+        .work-tag {
+            color: var(--sand-pale);
+            font-weight: 600;
+            font-family: var(--display);
+            font-size: 1.3rem;
+        }
+
+        /* ---------- Words / quote ---------- */
+        .quote-section {
+            background: var(--sand);
+            text-align: center;
+            padding: 120px 32px;
+        }
+
+        blockquote {
+            font-family: var(--display);
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+            max-width: 820px;
+            margin: 0 auto;
+            color: var(--indigo-night);
+            line-height: 1.3;
+        }
+
+        blockquote::before {
+            content: '“';
+            color: var(--terracotta);
+        }
+
+        blockquote::after {
+            content: '”';
+            color: var(--terracotta);
+        }
+
+        .quote-attr {
+            margin-top: 26px;
+            font-weight: 600;
+            color: var(--terracotta);
+            letter-spacing: 0.05em;
+        }
+
+        /* ---------- Contact ---------- */
+        .contact {
+            background: var(--indigo-night);
+            color: var(--sand-pale);
+            text-align: center;
+        }
+
+        .contact .section-num {
+            color: var(--gold);
+        }
+
+        .contact h2 {
+            color: var(--sand-pale);
+            max-width: none;
+            margin: 0 auto;
+        }
+
+        .contact-sub {
+            color: rgba(233, 223, 201, 0.65);
+            max-width: 520px;
+            margin: 18px auto 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            padding: 16px 32px;
+            border: 1px solid rgba(233, 223, 201, 0.3);
+            border-radius: 999px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .contact-links a:hover {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+        }
+
+        footer {
+            background: var(--indigo-night);
+            color: rgba(233, 223, 201, 0.5);
+            text-align: center;
+            padding: 30px 32px 50px;
+            font-size: 0.85rem;
+        }
+
+        /* ---------- Reveal on scroll ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------- Reduced motion ---------- */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                transition: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .btn:hover {
+                transform: none;
+            }
+        }
+
+        /* ---------- Focus visibility ---------- */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--terracotta);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 56px;
+            }
+
+            .hero-art {
+                order: -1;
+                aspect-ratio: 1/0.8;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .work:nth-child(1),
+            .work:nth-child(2),
+            .work:nth-child(3),
+            .work:nth-child(4) {
+                grid-column: span 2;
+                min-height: 220px;
+            }
+
+            .timeline-track {
+                padding-left: 30px;
+                margin-left: 6px;
+            }
+
+            .t-item::before {
+                position: static;
+                display: block;
+                transform: none;
+                text-align: left;
+                width: auto;
+                margin-bottom: 6px;
+            }
+
+            .t-item::after {
+                left: -36px;
+            }
+
+            section {
+                padding: 70px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo"><span class="logo-mark"></span> Obid</div>
+            <div class="nav-links">
+                <a href="#about">Men haqimda</a>
+                <a href="#yol">Yo'l</a>
+                <a href="#hunar">Hunar</a>
+                <a href="#ishlar">Ishlar</a>
+                <a href="#aloqa">Aloqa</a>
+            </div>
+            <a href="#aloqa" class="btn" style="padding:10px 22px; font-size:0.85rem;">Bog'lanish</a>
+        </nav>
+    </header>
+    <div class="ornament-strip"></div>
+
+    <section class="hero">
+        <div>
+            <div class="eyebrow">Samarqand · O'zbekiston</div>
+            <h1 class="hero-title">Obid<em>naqshdek aniq ish qiladi</em></h1>
+            <p class="hero-sub">Har bir loyihaga ustaning qo'l mehnatidek yondashaman — o'ylab, sinchiklab, chidam
+                bilan. Bu sahifa uning yo'li, hunari va ishlari haqida qisqa hikoya.</p>
+            <div class="hero-cta">
+                <a href="#ishlar" class="btn">Ishlarni ko'rish →</a>
+                <a href="#about" class="btn-ghost">Batafsil bilish</a>
+            </div>
+        </div>
+        <div class="hero-art">
+            <svg viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="88" stroke="#C79A4B" stroke-width="1.5" opacity="0.5" />
+                <circle cx="100" cy="100" r="64" stroke="#C1553B" stroke-width="1.5" opacity="0.6" />
+                <path d="M100 12 L112 88 L188 100 L112 112 L100 188 L88 112 L12 100 L88 88 Z" fill="#C1553B"
+                    opacity="0.85" />
+                <circle cx="100" cy="100" r="22" fill="#F6F1E4" />
+                <circle cx="100" cy="100" r="10" fill="#C79A4B" />
+            </svg>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="reveal">
+                <div class="about-portrait">
+                    <svg viewBox="0 0 200 240" width="100%" height="100%" style="position:absolute; inset:0;"
+                        preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="portraitBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#C79A4B" />
+                                <stop offset="100%" stop-color="#C1553B" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="200" height="240" fill="url(#portraitBg)" />
+                        <circle cx="100" cy="95" r="76" fill="none" stroke="#F6F1E4" stroke-width="1" opacity="0.35" />
+                        <circle cx="100" cy="95" r="54" fill="none" stroke="#F6F1E4" stroke-width="1" opacity="0.35" />
+                        <!-- stylized initial monogram, suzani-style -->
+                        <circle cx="100" cy="95" r="46" fill="#1B2A4A" opacity="0.9" />
+                        <text x="100" y="112" text-anchor="middle" font-family="Fraunces, serif" font-weight="700"
+                            font-size="56" fill="#F6F1E4">O</text>
+                        <path
+                            d="M100 30 L106 46 L124 40 L112 54 L128 62 L110 64 L114 82 L100 70 L86 82 L90 64 L72 62 L88 54 L76 40 L94 46 Z"
+                            fill="#F6F1E4" opacity="0.5" />
+                    </svg>
+                    <span style="position:relative; z-index:1;">Obid — Samarqand</span>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="section-num">01 — Men haqimda</div>
+                <h2>Sabr bilan qurilgan hunar</h2>
+                <p class="section-desc">Obid — o'z ishiga puxta yondashadigan, tafsilotlarga e'tiborli va doim yangi
+                    narsa o'rganishga tayyor inson. Uning falsafasi oddiy: har qanday ish, kichik yoki katta, to'liq
+                    diqqat va halollik bilan qilinishi kerak.</p>
+                <div class="about-facts">
+                    <div class="fact">
+                        <div class="fact-label">Yashaydi</div>
+                        <div class="fact-value">Samarqand, O'zbekiston</div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label">Yo'nalish</div>
+                        <div class="fact-value">G'oyalarni aniq va sifatli natijaga aylantirish</div>
+                    </div>
+                    <div class="fact">
+                        <div class="fact-label">Qadriyat</div>
+                        <div class="fact-value">Mehnatsevarlik, sabr, halollik va doimiy o'sish</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="yol">
+        <div class="section-head reveal">
+            <div class="section-num">02 — Yo'l</div>
+            <h2>Qadam-baqadam rivojlanish</h2>
+            <p class="section-desc">Har bir bosqich keyingisiga zamin bo'ldi — bu haqiqiy ketma-ketlik, shuning uchun
+                yillar bilan belgilanadi.</p>
+        </div>
+        <div class="timeline reveal">
+            <div class="timeline-track">
+                <div class="t-item" data-year="Boshlanish">
+                    <div class="t-title">Ilk qadamlar</div>
+                    <div class="t-desc">Obid o'z yo'lini kichik, аmmo aniq maqsadlar bilan boshladi — har bir vazifada
+                        puxtalikni odat qilib oldi.</div>
+                </div>
+                <div class="t-item" data-year="O'rganish">
+                    <div class="t-title">Bilim va tajriba</div>
+                    <div class="t-desc">Yangi ko'nikmalarni egallab, amaliyotda sinab ko'rdi. Xato qilishdan qo'rqmadi —
+                        har bir xato yangi saboq bo'ldi.</div>
+                </div>
+                <div class="t-item" data-year="Mustahkamlash">
+                    <div class="t-title">O'z uslubini topish</div>
+                    <div class="t-desc">Tajriba orttirgach, o'ziga xos ishlash uslubini shakllantirdi: aniqlik,
+                        mas'uliyat va odamlarga hurmat asosida.</div>
+                </div>
+                <div class="t-item" data-year="Bugun">
+                    <div class="t-title">Davom etayotgan yo'l</div>
+                    <div class="t-desc">Bugun ham o'sishni to'xtatmaydi — har bir yangi loyiha, yangi imkoniyat sifatida
+                        qaraladi.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="craft" id="hunar">
+        <div class="section-head reveal">
+            <div class="section-num">03 — Hunar</div>
+            <h2>Nimalarga qodir</h2>
+            <p class="section-desc">Obidning ishida uch narsa doim birga yuradi: aniqlik, mas'uliyat va yangilikka
+                ochiqlik.</p>
+        </div>
+        <div class="craft-grid reveal">
+            <div class="craft-cell">
+                <div class="icon">A</div>
+                <h3>Aniqlik</h3>
+                <p>Har bir tafsilot muhim — kichik xatolar ham e'tibordan chetda qolmaydi.</p>
+            </div>
+            <div class="craft-cell">
+                <div class="icon">M</div>
+                <h3>Mas'uliyat</h3>
+                <p>Berilgan so'z — bajarilgan ish. Muddat va sifatga bir xil darajada sodiq.</p>
+            </div>
+            <div class="craft-cell">
+                <div class="icon">Y</div>
+                <h3>Yangilanish</h3>
+                <p>Doimiy o'rganish orqali o'z ishini yanada yaxshilashga intiladi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ishlar">
+        <div class="section-head reveal">
+            <div class="section-num">04 — Ishlar</div>
+            <h2>Diqqatga sazovor lahzalar</h2>
+            <p class="section-desc">Obidning yo'lidagi ba'zi muhim jihatlar va yo'nalishlar.</p>
+        </div>
+        <div class="works-grid reveal">
+            <div class="work">
+                <div class="work-tag">G'oya → Natija</div>
+            </div>
+            <div class="work">
+                <div class="work-tag">Sifat</div>
+            </div>
+            <div class="work">
+                <div class="work-tag">Sabr</div>
+            </div>
+            <div class="work">
+                <div class="work-tag">Hamkorlik va ishonch</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section reveal">
+        <blockquote>Ish — bu qo'l bilan emas, yurak bilan qilinadigan narsa.</blockquote>
+        <div class="quote-attr">— OBID</div>
+    </section>
+
+    <section class="contact" id="aloqa">
+        <div class="section-num">05 — Aloqa</div>
+        <h2>Kelib, tanishaylik</h2>
+        <p class="contact-sub">Loyiha, taklif yoki shunchaki salom aytish uchun — Obid bilan bog'lanishdan tortinmang.
+        </p>
+        <div class="contact-links">
+            <a href="mailto:obid@example.com">Email yuborish</a>
+            <a href="tel:+998000000000">Qo'ng'iroq qilish</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Obid. Barcha huquqlar himoyalangan.
+    </footer>
+
+    <script>
+        const revealEls = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('is-visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => io.observe(el));
+    </script>
+
+</body>
+
+</html>
